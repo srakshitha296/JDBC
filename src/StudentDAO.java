@@ -17,9 +17,18 @@ class StudentDAO {
         }
     }
 
+    public void closeConnection() {
+        try {
+            this.con.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    };
+        
+
     public Student getStudent(int studentId) {
         try {
-            this.connection();
             String query = "select userName from student where userId = " + studentId;
 
             Statement st = con.createStatement();
@@ -31,7 +40,6 @@ class StudentDAO {
             s.studentId = studentId;
             s.studentname = name;
             st.close();
-            con.close();
             return s;
         } catch (Exception e) {
             System.out.println(e);
@@ -41,16 +49,28 @@ class StudentDAO {
 
     public void addStudent(Student s) {
         try {
-            this.connection();
             String query = "insert into student values(?,?)";
             PreparedStatement st = con.prepareStatement(query);
             st.setInt(1, s.studentId);
             st.setString(2, s.studentname);
             int count = st.executeUpdate();
             System.out.println(count);
+
+            st.close();
         } catch (Exception e) {
             System.out.println(e);
         }
 
+    }
+
+    public void removeStudent(int studentId) {
+        try{
+            String query = "delete from student where userId = "+studentId;
+            PreparedStatement st = con.prepareStatement(query);
+            int count = st.executeUpdate();
+            System.out.println(count);
+        } catch (Exception e) {
+            System.out.println(e);
+        }
     }
 }
